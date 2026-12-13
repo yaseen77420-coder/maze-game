@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emberdeep: carry a lantern through six fog-bound labyrinths, gather the ember shards, and open the teal gate.">
+<meta name="theme-color" content="#0b0e1a">
+<title>Emberdeep — a lantern in the labyrinth</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(1100px 620px at 50% 38%, #17203c 0%, #0b0e1a 55%, #05070f 100%);
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: #8b93b8;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 10px 10px;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  ::selection { background: rgba(255, 179, 71, 0.35); }
+  #stage {
+    line-height: 0;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 105, 0.22),
+      0 0 42px rgba(255, 150, 60, 0.10),
+      0 24px 70px rgba(0, 0, 0, 0.75);
+    background: #0b0e1a;
+  }
+  canvas#game {
+    display: block;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas#game:focus-visible {
+    box-shadow: 0 0 0 2px rgba(46, 230, 200, 0.65);
+  }
+  footer {
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: #6d76a0;
+    text-align: center;
+    user-select: none;
+  }
+  footer b { color: #c9b98a; font-weight: 600; }
+  .sep { margin: 0 7px; color: #3d4668; }
+  noscript p {
+    margin: 0;
+    padding: 14px 20px;
+    border: 1px solid rgba(212, 175, 105, 0.4);
+    border-radius: 8px;
+    color: #f3e9d2;
+    background: rgba(20, 26, 48, 0.9);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="800" tabindex="0"
+      aria-label="Emberdeep maze game. Use arrow keys or WASD to move the lantern bearer."
+      aria-describedby="controls-hint"></canvas>
+  </div>
+  <noscript><p>Emberdeep needs JavaScript to light the lantern.</p></noscript>
+  <footer id="controls-hint">
+    <b>Arrows / WASD</b> move<span class="sep">·</span><b>Click</b> pathfind<span class="sep">·</span><b>P</b> pause<span class="sep">·</span><b>R</b> restart<span class="sep">·</span><b>M</b> mute
+  </footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
